@@ -1,6 +1,6 @@
-PWD d:\FACULTATE\LICENTA\smart_alert_classifier\PauceanIoana_Licenta2027
+PWD d:\FACULTATE\LICENTA\smart_alert_classifier\docs\latex_doc
 INPUT C:\Users\ioana\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT d:\FACULTATE\LICENTA\smart_alert_classifier\PauceanIoana_Licenta2027\licenta.tex
+INPUT d:\FACULTATE\LICENTA\smart_alert_classifier\docs\latex_doc\licenta.tex
 OUTPUT licenta.log
 INPUT C:\Users\ioana\AppData\Local\Programs\MiKTeX\tex\latex\base\report.cls
 INPUT C:\Users\ioana\AppData\Local\Programs\MiKTeX\tex\latex\base\report.cls

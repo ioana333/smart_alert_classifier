@@ -11,13 +11,23 @@
 \contentsline {section}{\numberline {2.4}Criterii de evaluare}{3}{section.2.4}%
 \contentsline {chapter}{Capitolul{} \numberline {3}Studiu bibliografic}{4}{chapter.3}%
 \contentsline {chapter}{Capitolul{} \numberline {4}Analiză și fundamentare teoretică}{5}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Nume de secțiune}{5}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Nume de subsecțiune}{5}{subsection.4.1.1}%
-\contentsline {chapter}{Capitolul{} \numberline {5}Proiectare de detaliu și implementare}{7}{chapter.5}%
-\contentsline {chapter}{Capitolul{} \numberline {6}Testare și validare}{8}{chapter.6}%
-\contentsline {chapter}{Capitolul{} \numberline {7}Manual de instalare și utilizare}{9}{chapter.7}%
-\contentsline {chapter}{Capitolul{} \numberline {8}Concluzii}{10}{chapter.8}%
-\contentsline {chapter}{Bibliografie}{11}{chapter*.2}%
-\contentsline {chapter}{Anexa{} \numberline {A}Secțiuni relevante din cod}{12}{appendix.A}%
-\contentsline {chapter}{Anexa{} \numberline {B}Alte informații relevante (demonstrații etc.)}{13}{appendix.B}%
-\contentsline {chapter}{Anexa{} \numberline {C}Lucrări publicate (dacă există)}{14}{appendix.C}%
+\contentsline {section}{\numberline {4.1}Background subtraction}{5}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Metode simple}{5}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}MOG2}{5}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}KNN}{6}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Compararea metodelor}{6}{subsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.1.5}Limitele metodelor}{7}{subsection.4.1.5}%
+\contentsline {subsection}{\numberline {4.1.6}Alegerea metodei pentru sistemul produs}{7}{subsection.4.1.6}%
+\contentsline {chapter}{Capitolul{} \numberline {5}Proiectare de detaliu și implementare}{8}{chapter.5}%
+\contentsline {chapter}{Capitolul{} \numberline {6}Testare și validare}{9}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Setul de date}{9}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Experimente}{9}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Rezultate}{9}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Background Substraction}{9}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Segmentarea}{11}{subsection.6.3.2}%
+\contentsline {chapter}{Capitolul{} \numberline {7}Manual de instalare și utilizare}{14}{chapter.7}%
+\contentsline {chapter}{Capitolul{} \numberline {8}Concluzii}{15}{chapter.8}%
+\contentsline {chapter}{Bibliografie}{16}{chapter*.2}%
+\contentsline {chapter}{Anexa{} \numberline {A}Secțiuni relevante din cod}{17}{appendix.A}%
+\contentsline {chapter}{Anexa{} \numberline {B}Alte informații relevante (demonstrații etc.)}{18}{appendix.B}%
+\contentsline {chapter}{Anexa{} \numberline {C}Lucrări publicate (dacă există)}{19}{appendix.C}%

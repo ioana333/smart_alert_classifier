@@ -1,0 +1,133 @@
+
+
+\section{Background subtraction}
+\label{sec:bg-subtraction}
+
+Background subtraction este tehnica prin care se identifică
+obiecte aflate în mișcare dintr-un cadru filmat de o cameră
+fixă. Deoarece o cameră de supraveghere are un fundal care
+fix, orice obiect în mișcare poate fi detectat prin faptul că
+nu seamănă cu fundalul. Pixelii de fundal sunt numiți pixeli in \textit{background}, 
+iar pixelii obiectelor care se mișcă în cadru sunt pixeli din \textit{foreground} (prim-plan).
+Rezultatul procesului de background subtraction este o mască alb-negru, în 
+care pixelii aflați în mișcare sunt albi, iar fundalul este negru \cite{opencvbs}.
+
+Principiul metodei este reprezentat schematic în Figura~ref{fig:principiu-bg}:
+cadrul curent este comparat cu un model al fundalului, iar diferențele
+semnificative formează masca de prim-plan. Această
+masca ar trebui să fie alcătuită doar din pixelii obiectelor în mișcare.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imgs/cap_4/principiu_bg-subtraction.png}
+    \caption{Principiul metodei \textit{background subtraction}}
+    \label{fig:principiu-bg}
+\end{figure}
+
+\subsection{Metode simple}
+
+Cea mai simplă metodă de \textit{background subtraction} este \textit{frame differencing}.
+Această metodă obține masca scăzând cadrul anterior din cadrul curent, iar
+diferențele semnificative sunt considerate mișcare. Însă, această metodă are
+o problemă cu obiectele ce se opresc. Obiectele staționare dispar din mască deoarece nu se mai deosebesc
+de cadrul anterior.
+
+\textit{Running average} este o altă metodă simplă. Ea menține o medie a cadrelor
+anterioare, actualizată lent prin parametrul $\alpha$, iar pixelii care diferă
+semnificativ de această medie sunt considerați mișcare. Dezavantajul 
+metodei este "dâra" lăsată în medie de obiectele aflate în mișcare, care produce "fantome" (detectări false).
+De asemenea, această metodă se adaptează greu la schimbările de lumină, deoarece
+acestea influențează media și ajung să fie considerate mișcare.
+
+\subsection{MOG2}
+
+MOG2 (\textit{Mixture of Gaussians}) modelează fiecare pixel printr-un amestec
+de distribuții gaussiene. Metoda reține, pentru fiecare pixel, mai multe "clopote"
+(distribuții gaussiene) care descriu culorile pe care pixelul le-a avut în timp. Pe scurt, 
+reține care sunt culorile obișnuite pe care le poate avea un pixel. De exemplu, un pixel 
+aflat pe frunza unui copac poate fi verde mai închis sau mai deschis, precum și maro sau 
+albastru dacă frunza cade. Dacă noua culoare a pixelului se potrivește cu un clopot
+frecvent, pixelul este considerat parte din fundal. Dacă nu se potriveste cu niciun clopot, este 
+considerat prim-plan, adică mișcare. Spre deosebire de MOG simplu, MOG2 alege singur 
+câte clopote are ficare pixel \cite{zivkovic2004improved}.
+
+Parametrii algoritmului sunt următorii:
+\begin{itemize}
+    \item \texttt{history}: stabilește câte cadre recente sunt luate în considerare pentru calul
+    \item \texttt{varThreshold}: decide cât de departe poate fi un pixel de un clopot pentru a fi considerat mișcare
+    \item \texttt{detectShadows}: marchează umbrele cu gri în mască
+\end{itemize}
+
+\subsection{KNN}
+
+Metoda \textit{KNN} păstrează, pentru fiecare pixel, un set de valori recente.
+Când valoarea unui pixel se schimbă, ea este conparată cu cele mai apropiate dintre
+valorile memorate. Dacă suficient de multe dintre acestea au o valoare apropiată, 
+pixelul este considerat fundal, în caz contrar este considerat parte dintr-un obiect în mișcare. 
+Metoda nu presupune ce formă are distribuția valorilor unui pixel (de exemplu, o distribuție gaussiană), 
+de aceea oferă rezultate mai bune pe fundaluri mai complexe.
+
+Parametrii acestei metode sunt:
+\begin{itemize}
+    \item \texttt{history}: indică câte cadre sunt luate în considerare pentru analiză
+    \item \texttt{dist2Threshold}: indică cât de aproape trebuie să fie o valoare pentru a fi considerată vecin \cite{zivkovic2006efficient}
+\end{itemize}
+
+Metoda este eficientă atunci când există puțini pixeli de mișcare (prim-plan) \cite{zivkovic2006efficient}.
+
+\subsection{Compararea metodelor}
+
+Tabelul~ref{tab:comparatie-bg} compară cele patru metode făcând referire
+la modul în care modelează fundalul, un avantaj și o limită a fiecăreia.
+
+\begin{table}[H]
+    \centering
+    \caption{Compararea metodelor de \textit{background subtraction}}
+    \label{tab:comparatie-bg}
+    \renewcommand{\arraystretch}{1.3}
+    \resizebox{\textwidth}{!} 
+    {\begin{tabular}{|p{2.8cm}|p{4cm}|p{3.5cm}|p{4.5cm}|}
+        \hline
+        \textbf{Metodă} & \textbf{Modelul fundalului} & \textbf{Avantaj} & \textbf{Limită} \\ \hline
+        \textit{Frame differencing} & doar cadrul anterior & foarte rapidă & pierde obiectele oprite \\ \hline
+        \textit{Running average} & media cadrelor, actualizată lent & se adaptează la schimbări lente de lumină & obiectele staționare devin fundal \\ \hline
+        \textit{MOG2} & amestec de distribuții gaussiene pentru fiecare pixel & rezultate bune în practică & necesită o perioadă de învățare a fundalului; obiectele oprite devin fundal \\ \hline
+        \textit{KNN} & ultimele valori văzute pentru fiecare pixel & flexibilă când fundalul are mai multe stări & obiectele oprite se pierd \\ \hline  
+    \end{tabular}}
+\end{table}
+
+\subsection{Limitele metodelor}
+
+Metodele prezentate pot greși în mai multe situații. Obiectele 
+oprite sunt absorbite treptat în fundal, deoarece încep a fi considerate parte 
+din scenă. Schimbările bruște de lumină sunt interpretate ca mișcare, deoarece 
+modifică mulți pixeli simultan. Umbrele sunt detectate ca prim-plan. 
+MOG2 și KNN pot să le marcheze separat prin parametrul \texttt{detectShadows}, însă detecția nu este
+perfectă. În plus, \textit{frame differencing} este sensibil la zgomot. \textit{Running average} și \textit{MOG2} pot produce fantome
+(urme lăsate în locul în care a fost un obiect). Iar în cele din urmă, \textit{KNN} poate rata 
+obiectele care au culoarea apropiată de cea a fundalului (camuflaj).
+
+\subsection{Alegerea metodei pentru sistemul produs}
+
+Sistemul dezvoltat analizează imaginile unei camere fixe de supraveghere. 
+Zona de interes este cea din jurul obiectului protejat. Pentru etapa de detecție a mișcării sunt necesare
+metode care funcționează în timp real pe procesor, fără placă grafică, se adaptează la schimbări lente de
+lumină și nu cer date antrenare etichetate.
+
+Metodele simple, \textit{frame differencing} și \textit{running average}, sunt rapide, 
+dar pierd obiectele oprite și pot produce "fantome". Din 
+acest motiv sunt mai puțin potrivite pentru o scenă în care o persoană se 
+poate opri lângă obiectul protejat. MOG2 și KNN îndeplinesc cerințele stabilite și sunt 
+disponibile în biblioteca OpenCV \cite{opencvbs}. 
+
+MOG2 modelează fundalul prin mai multe distribuții gaussiene și
+oferă detecție de umbre \cite{zivkovic2004improved}. KNN nu presupune
+o distribuție gaussiană și este eficient când există puțini pixeli de 
+prim-plan \cite{zivkovic2006efficient}, situație probabilă într-o scenă de supraveghere în care
+evenimentele sunt rare.
+
+Ambele metode absorb obiectele oprite, de aceea detecția mișcării 
+nu este folosită singură. Ea completează etapele de detecție a persoanelor
+și de urmărire, descrise în secțiunile următoare. Deoarece MOG2 si KNN 
+sunt metode cu rezultate destul de bune, alegerea finală se va face pe baza
+experimentelor din Capitolul 6, pe datele reale.

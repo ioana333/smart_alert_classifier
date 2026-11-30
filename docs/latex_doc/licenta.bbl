@@ -42,30 +42,22 @@ D.~Lohani, C.~Crispim-Junior, Q.~Barth{\'e}lemy, S.~Bertrand, L.~Robinault, and
   L.~Tougne~Rodet, ``Perimeter intrusion detection by video surveillance: A
   survey,'' \emph{Sensors}, vol.~22, no.~9, p. 3601, 2022.
 
-\bibitem{strunk}
-W.~Strunk, Jr. and E.~B. White, \emph{The Elements of Style}, 3rd~ed.\hskip 1em
-  plus 0.5em minus 0.4em\relax Macmillan, 1979.
-
-\bibitem{BellucciLZ04}
-E.~Bellucci, A.~Lodder, and J.~Zeleznikow, ``Integrating artificial
-  intelligence, argumentation and game theory to develop an online dispute
-  resolution environment.'' in \emph{16th International Conference on Tools
-  with Artificial Intelligence}, 2004, pp. 749--754.
-
-\bibitem{AntoniouSBDB07}
-G.~Antoniou, T.~Skylogiannis, A.~Bikakis, M.~Doerr, and N.~Bassiliades,
-  ``Dr-brokering: A semantic brokering system.'' \emph{Knowledge-Based
-  Systems}, vol.~20, no.~1, pp. 61--72, 2007.
-
-\bibitem{russell1995artificial}
-S.~J. Russell, P.~Norvig, J.~F. Canny, J.~M. Malik, and D.~D. Edwards,
-  \emph{Artificial intelligence: a modern approach}.\hskip 1em plus 0.5em minus
-  0.4em\relax Prentice hall Englewood Cliffs, 1995, vol.~2.
-
-\bibitem{webpage}
+\bibitem{opencvbs}
 \BIBentryALTinterwordspacing
-``{Ajax Tutorial},'' http://www.tutorialspoint.com/ajax/ [Accessed 2021.03.10].
-  [Online]. Available: \url{http://www.tutorialspoint.com/ajax/.}
+{OpenCV}, ``How to use background subtraction methods,'' OpenCV documentation,
+  accesat: 22 noiembrie 2026. [Online]. Available:
+  \url{https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html}
 \BIBentrySTDinterwordspacing
+
+\bibitem{zivkovic2004improved}
+Z.~Zivkovic, ``Improved adaptive gaussian mixture model for background
+  subtraction,'' in \emph{Proceedings of the 17th International Conference on
+  Pattern Recognition, 2004. ICPR 2004.}, vol.~2.\hskip 1em plus 0.5em minus
+  0.4em\relax IEEE, 2004, pp. 28--31.
+
+\bibitem{zivkovic2006efficient}
+Z.~Zivkovic and F.~Van Der~Heijden, ``Efficient adaptive density estimation per
+  image pixel for the task of background subtraction,'' \emph{Pattern
+  recognition letters}, vol.~27, no.~7, pp. 773--780, 2006.
 
 \end{thebibliography}

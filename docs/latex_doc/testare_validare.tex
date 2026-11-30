@@ -1,5 +1,173 @@
 \chapter{Testare și validare}
 \pagestyle{fancy}
 
-{\color{blue}Împreună cu cele două capitole \textbf{precedente}  trebuie să reprezinte aproximativ 70\% din total.\\}
+\section{Setul de date}
 
+Setul de date este format din videoclipuri de câte o oră
+de la camerele de supraveghere din stații de încărcare electrică.
+Fiecare alertă este marcată cu ora, minutul și secunda la care a fost declanșată.
+Ținta este de 3--5 ore de înregistrări, atât de zi, cât și
+de noapte. Prin contact se înțelege orice persoana care atinge
+încărcătorul. Până va fi disponibil setul de date toate comparațiile
+sunt făcute pe un video de test public din OpenCV (\texttt{vtest.avi}, 795 de cadre).
+
+\section{Experimente}
+
+Se compară metodele de background substraction MOG2, KNN,
+diferența între cadre și media mobilă, apoi versiunile V0--V4 din 
+Tabela~\ref{tab:versiuni}. Experimentele rulează momentan doar pe CPU.
+Metricile sunt:
+\begin{itemize}
+    \item numărul de alerte trimise operatorului (adevărate și false)
+    \item reducerea alertelor false față de V0
+    \item timpul de procesare pe cadru
+    \item numărul de apeluri către VLM
+    \item timpul de verificare manuală față de timpul sistemului
+    \item resurse hardware pentru procesare
+\end{itemize}
+
+\section{Rezultate}
+
+
+\subsection{Background Substraction}
+
+Mai jos sunt experimente făcute de mine pentru a observa algoritmii și 
+a vedea cum analizeaza fiecare cadrele unui video.
+
+Tabela~\ref{tab:bg-substraction} prezintă comparația celor patru
+metode de background substraction pe video-ul de test. Ratingurile
+sunt subiective, pe o scală de la 1 (nu) la 5 (da, des). 
+Toate metodele procesează un cadru în mai puțin de 7ms. MOG2
+unește persoanele apropiate, toare metodele perd persoanele staționare, 
+KNN are cea mai bună acoperire, iar media mobilă produce
+multe dreptunghiuri false sau prea mari.
+
+Figura~\ref{fig:masca-mog2} prezintă masca de mișcare obținută cu MOG2, 
+iar Figura~\ref{fig:segmentare} prezintă rezultatele segmentării aceluiași cadru.
+
+
+\begin{table}[H]
+    \centering
+    \caption{Background substraction pe \texttt{vtest.avi}}
+    \label{tab:bg-substraction}
+    \begin{tabular}{|l|r|r|r|c|c|c|}
+        \hline
+        Melodă & Timp aplicare (ms) & Timp total (ms) & cutii/cadru \\ \hline
+        MOG2 & 3{,}6 & 4{,}7 & 3{,}76 \\ \hline
+        KNN & 5{,}69 & 6{,}59 & 4{,}54 \\ \hline
+        Diferență între cadre & 0{,}57 & 1{,}52 & 3{,}45 \\ \hline
+        Medie mobilă & 1{,}24 & 2{,}46 & 5{,}34 \\ \hline    
+    \end{tabular}
+\end{table}
+
+Casetelor identificate de fiecare algoritm au primit o notă
+subiectivă, de la 1 la 5, la trei intrebări de interes (Tabela~\ref{tab:bg-note})
+
+\begin{table}[H]
+    \centering
+    \caption{Note de la 1 la 5}
+    \label{tab:bg-note}
+    \begin{tabular}{|l|p{3cm}|p{3.4cm}|p{3.6cm}|}
+        \hline
+        Metodă & Are fiecare om casetă? (1=nu, 5=da) & Sunt casete unde nu e niciun om?(1 = deloc, 5 = des) & Un om are două casete sau doar jumătate din una?(1 = deloc, 5 = des) \\ \hline
+        MOG2 & 2 & 1 & 4 \\ \hline
+        KNN & 4 & 1 & 3 \\ \hline
+        Diferență între cadre & 1 & 1 & 3 \\ \hline
+        Medie mobilă & 2 & 5 & 5 \\ \hline
+    \end{tabular}
+\end{table}
+
+Observațiile pe metodă sunt următoarele:
+
+\textbf{MOG2} ia doi oameni apropiați drept unul singur, nu pune casetă
+pe oamenii care stau pe loc și unii oameni sunt luați doar pe jumătate.
+
+\textbf{KNN} are cea mai buna acoperire. Majoritatea oamenilor au casetă. Uneori ia oamenii
+doar pe jumătate și rareori nu identifică oamenii care stau pe loc.
+
+\textbf{Diferența între cadre} ratează destul de mulți oameni, în mișcare sau pe loc, și pune adesea
+două casete pentru un singur om. 
+
+\textbf{Media mobilă} produce foarte multe casete fantomă, ratează unii oameni de pe marginea cadrului și dă casete mult mai mari decât obiectul.
+
+Toate metodele pierd persoane stationare. Alegerea finală va fi între
+MOG2 si KNN. Aceasta se va face pe videoclipuri reale, din setul de date.
+
+Figura~\ref{fig:masca-mog2} prezintă un cadru din video-ul de test
+și masca MOG2 corespunzătoare. Oamenii apar ca zone albe, iar pe fundal
+rămâne zgomot sub formă de puncte izolate, în special sus, unde sunt 
+copacii și iarba. Zgomotul dispare dacă creștem \texttt{varThreshold}=16. Sub picioarele oamenilor apar și umbrele, deoarece
+parametrul detectShadows este setat.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{imgs/cap_6/original_frame100.png} \hfil
+    \includegraphics[width=0.45\textwidth]{imgs/cap_6/frame_100_mask(th=5).png} \hfil
+    \includegraphics[width=0.45\textwidth]{imgs/cap_6/mog2_frame100.png} \hfil
+    \caption{Cadrul 100 din \texttt{vtest.avi} și masca MOG2 cu \texttt{varThreshold}=5  și \texttt{varThreshold}=16 }
+    \label{fig:masca-mog2}
+\end{figure}
+
+Figura~\ref{fig:mog2-knn} compara același cadru cu masca obținută de 
+MOG2 si masca de la KNN.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{imgs/cap_6/knn_vs_mog2_frame150.png} \hfil
+    \caption{Cadrul 150 original, masca MOG2, masca KNN}
+    \label{fig:mog2-knn}
+\end{figure}
+
+\subsection{Segmentarea}
+
+Segmentarea a fost încercată pe un singur cadru a video-ului de test.
+
+Tabela~\ref{tab:segmentare} prezintă observațiile pentru fiacare metodă. 
+Pe scurt, otsu extrage suprafețele luminoase sau întunecoase față de un prag setat.
+Pragul adaptiv extrage detalii locale cu mult zgomot.
+Canny extrage scheletul geometric al scenei, cu contururi curate, dar goale în interior.
+GrabCut este util pentru decuparea unui obiect deja cunoscut.
+Watershed este bun pentru separarea obiectelor lipite, nu pentru scene întregi.
+
+\begin{table}[H]
+    \caption{Observații privind metodele de segmentare pe un cadru din \texttt{vtest.avi}}
+    \label{tab:segmentare}
+    \begin{tabular}{|l|p{10.5cm}|}
+        \hline
+        Metodă & Observații \\ \hline
+        Otsu & Separă după luminiozitate. Oamenii cu geci negre se pierd, asfaltul ud, mai închis,
+    devine invizibil, iar oamenii dispar daca sunt pe iarba mai închisă la culoare. \\ \hline
+        Prag adapriv & Detectează muchii și texturi locale: se văde contul pietrelor, ferestrelor și trepiedul subțire. Mult zgomot pe texturu, iar 
+    suprafețele uniforme devin albe. \\ \hline
+        Canny & 228 de contururi identificate. Muchii de un pixel, fără zgomot, dar goale în interior \\ \hline
+        k-means & Cu k=2 rezultatul e aproape identic cu Otsu. Cu k=3 apare pietonul pierdut la k=2. Cu k=5 masca
+    seamănă cu imaginea originală și apare trepiedul. \\ \hline
+        Watershed & 2 obiecte identificate. Rezultatul e aproape identic pentru ambele distanțe încercate,
+    iar oamenii nu sunt separați, pentru că scena e împarțită în doua zone mari. Ar merge mai bine
+    pentru o masă de mișcare. \\ \hline
+    GrabCut & A decupat bine omul, dar dreptunghiul de pornire trebuie dat manual. Util după identificarea obiectului cu cadrele
+desenate de algoritmii de background substraction. \\ \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{imgs/cap_6/00_frame.png}
+    \includegraphics[width=0.45\textwidth]{imgs/cap_6/01_otsu.png}
+    \includegraphics[width=0.45\textwidth]{imgs/cap_6/02_adaptive.png}
+    \includegraphics[width=0.45\textwidth]{imgs/cap_6/03_canny.png}
+    \caption{Vizualizarea rezultatelor}
+    \label{fig:segmentare-alg}
+\end{figure}
+
+Figura~\ref{fig:segmentare} arată rezultatil watershed și GrabCut.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{imgs/cap_6/watershed_dist05_wrong.png}
+    \includegraphics[width=0.45\textwidth]{imgs/cap_6/grabcut.png}
+    \caption{Segmentare cu watershed (stânga) și GrabCut (dreapta)}
+    \label{fig:segmentare}
+\end{figure}
+
+Pentru watershed s-a incercat segmentarea pe tot cadrul și de aici rezultatul eronat

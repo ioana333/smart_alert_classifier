@@ -1,0 +1,33 @@
+Q_VAL = 1.0
+eroare masuratori vs adevarat: 11 px
+eroare estimare vs adevarat: 7 px
+Albastrul urmărește bine linia neagră
+
+Q_VAL = 0.01
+eroare masuratori vs adevarat: 11 px
+eroare estimare vs adevarat: 14 px
+Linia albastră e netedă, dar rămâne în urma sinusoidei și o aplatizează
+
+Q_VAL = 10
+eroare masuratori vs adevarat: 11 px
+eroare estimare vs adevarat: 8 px
+Albastrul sare după punctele roșii, aproape ca măsurătorile
+
+
+Cum interpretezi
+
+Q mic (0.01): filtrul crede mai mult modelul („omul merge drept, cu viteză constantă“) decât camera. Omul face o sinusoidă, deci filtrul întârzie la fiecare curbă. Estimarea iese mai rea decât măsurătorile (14 față de 11).
+Q mare (10): filtrul crede mai mult camera. Aproape nu mai netezește, deci scapă de întârziere, dar preia zgomotul. Câștigul e mic (8 față de 11).
+Q mijlociu (1.0): echilibrul dintre cele două. Aici filtrul ajută cel mai mult (7 față de 11).
+Ideea de reținut: Q alege între „încrede-te în model“ și „încrede-te în măsurătoare“. Nu există o valoare bună pentru orice, depinde de cum se mișcă obiectul și cât de zgomotoasă e camera.
+
+strict un experiment
+
+Ai inventat un om care merge pe o traiectorie pe care o cunoști exact (linia neagră). Camera lui „vede“ poziția cu greșeală, în medie 11 px (punctele roșii). Filtrul Kalman primește doar punctele roșii și încearcă să ghicească unde e omul de fapt (linia albastră). Cum cunoști adevărul, poți măsura cât de bine a ghicit: eroarea a scăzut de la 11,16 px la 7,43 px. Asta e tot demo-ul: o dovadă că mecanismul funcționează.
+
+Cum se leagă cu proiectul tău
+
+Sistemul tău trebuie să decidă dacă cineva a stat lângă charger „destul de mult“, nu doar dacă a trecut prin zonă.
+Pentru „cât timp a stat“, trebuie să recunoști aceeași persoană de la un cadru la altul. Asta se numește urmărire (tracking).
+YOLO găsește o persoană în fiecare cadru separat, cu mici erori de poziție. Tracker-ul din Ultralytics (ByteTrack) leagă detecțiile între cadre și are un filtru Kalman în interior, care netezește poziția și o estimează pentru câteva cadre când YOLO pierde omul.
+În testul tău pe vtest.avi ai văzut exact problemele astea: ID-uri care ajung la 95–98 și oameni ocluși care se pierd. Kalman ajută la a doua, nu rezolvă tot.

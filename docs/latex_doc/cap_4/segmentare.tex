@@ -1,0 +1,81 @@
+
+
+\section{Segmentarea cadrelor}
+
+Segmentarea este procesul de împărțire a unui întreg. Când ne referim
+la segmentarea imaginilor vrem ca pixelii cu proprietăți 
+comune, cum ar fi culoarea, luminiozitatea sau textura, să fie grupați
+încât să poate fi indentificate obiecte. În funcție de ceea ce 
+se urmărește, segmentarea poate fi de trei tipuri (Tabela~ref{tab:tipuri-segmentare})~\cite{labellerr}.
+
+\begin{table}[H]
+    \centering
+    \caption{Tipuri de segmentare a imaginii}
+    \label{tab:tipuri-segmentare}
+    \begin{tabular}{|c|p{5.5cm}|p{5.5cm}|}
+        \hline
+        \textbf{Tip} & \textbf{Ce face} & \textbf{Exemplu} \\ \hline
+        
+        Semantică &
+        \begin{itemize}
+            \item atribuie fiecărui pixel o categorie generală
+            \item nu distinge obiectele din aceeași clasă
+        \end{itemize}&
+        oamenii sunt colorați albastru, încărcătoarele verzi și asfaltul mov \\ \hline
+
+        De instanță & identifică și separă fiecare obiect individual, ignorând fundalul & fiecare persoană care intră în cadru primește propria etichetă \\ \hline
+
+        Panoptică & combină cele două abordări: etichetează fundalul și fiecare obiect & fiecare om are propria etichetă, iar fundalul este împărțit în drum, cer, clădiri, gazon \\ \hline
+        
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imgs/cap_4/img_segmentation_types.png}
+    \caption{Tipuri de segmentare (sursa \cite{labellerr})}
+    \label{fig:tipuri-seg}
+\end{figure}
+
+
+Segmentarea diferă de \textit{background substraction} prin scopul ei.
+\textit{Background substraction}  extrage mișcarea dintr-un video, pe când
+\textit{segmentarea} analizează continutul și structura unui singur
+cadru. În sistemul propus, masca de mișcare poate conține zone care trebuie separate pe obiecte,
+de aceea sunt prezentate în continuare metodele clasice de segmentare:
+pragul, detecția muchiilor, gruparea după culoare,  \textit{watershed} și  \textit{GrabCut}.
+
+\subsection{Segmentarea prin prag}
+
+În cazul \textit{pragului global}, fiecare pixel cu intensitatea
+$I(x, y)$ este clasificat în functie de o valoare de prac setata $T$:
+\begin{equation}
+    B(x, y) = 
+    \begin{cases}
+    1, & I(x, y) > T \\
+    0, & \text{altfel}    
+    \end{cases}
+\end{equation}
+
+Metoda \textit{Otsu} determină automat pragul optim $T$ prin
+maximizarea variației dintre cele două clase de pixeli:
+\begin{equation}
+    \sigma_B^2(T)=\omega_0(T)\, \omega_1(T)\, \bigl[\mu_0(T)-\mu_1(T)\bigr]^2 , 
+\end{equation}
+
+$\omega_0, \omega_1$ reprezintă propozițiile pixelilor din cele două
+clase, iar $\mu_0, \mu_1$ sunt mediile intensitățiilor acestora.
+
+Practic, algoritmul evaluază toate valorile posibile ale lui $T$ 
+și o selectează pe cea care separă cel mai bine cele două grupuri.
+Astfel se obțin rezultate bune atunci când histograma inamginii este bimodală (adică 
+un obiect luminos pe un fundal întunecat). 
+%Figura~\ref{fig:otsu} ilustrează alegerea acestui prag pe o histogramă cu două varfuri.
+
+%%%%%%%%%%%%%%%%%%%% TO DO figura de mai sus %%%%%%%%%%%%%%%%%%%%%
+
+Limitarea principală a pragului global constă în aplicarea 
+aceleiași valori pe întreaga suprafață a imaginii. În prezența
+umbrelor sau a iluminării neunifome, zonele întunecate pot fi
+clasificate eronat ca obiecte, iar metoda Otsu își pierde eficiența.
+

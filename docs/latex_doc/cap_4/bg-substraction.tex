@@ -70,7 +70,7 @@ de aceea oferă rezultate mai bune pe fundaluri mai complexe.
 Parametrii acestei metode sunt:
 \begin{itemize}
     \item \texttt{history}: indică câte cadre sunt luate în considerare pentru analiză
-    \item \texttt{dist2Threshold}: indică cât de aproape trebuie să fie o valoare pentru a fi considerată vecin \cite{zivkovic2006efficient}
+    \item \texttt{dist2Threshold}: indică cât de aproape trebuie să fie o valoare pentru a fi considerată vecin
 \end{itemize}
 
 Metoda este eficientă atunci când există puțini pixeli de mișcare (prim-plan) \cite{zivkovic2006efficient}.
@@ -93,7 +93,8 @@ la modul în care modelează fundalul, un avantaj și o limită a fiecăreia.
         \textit{Running average} & media cadrelor, actualizată lent & se adaptează la schimbări lente de lumină & obiectele staționare devin fundal \\ \hline
         \textit{MOG2} & amestec de distribuții gaussiene pentru fiecare pixel & rezultate bune în practică & necesită o perioadă de învățare a fundalului; obiectele oprite devin fundal \\ \hline
         \textit{KNN} & ultimele valori văzute pentru fiecare pixel & flexibilă când fundalul are mai multe stări & obiectele oprite se pierd \\ \hline  
-    \end{tabular}}
+    \end{tabular}
+    }
 \end{table}
 
 \subsection{Limitele metodelor}
@@ -107,7 +108,7 @@ perfectă. În plus, \textit{frame differencing} este sensibil la zgomot. \texti
 (urme lăsate în locul în care a fost un obiect). Iar în cele din urmă, \textit{KNN} poate rata 
 obiectele care au culoarea apropiată de cea a fundalului (camuflaj).
 
-\subsection{Alegerea metodei pentru sistemul produs}
+\subsection{Alegerea metodei pentru sistemul propus}
 
 Sistemul dezvoltat analizează imaginile unei camere fixe de supraveghere. 
 Zona de interes este cea din jurul obiectului protejat. Pentru etapa de detecție a mișcării sunt necesare

@@ -60,4 +60,11 @@ Z.~Zivkovic and F.~Van Der~Heijden, ``Efficient adaptive density estimation per
   image pixel for the task of background subtraction,'' \emph{Pattern
   recognition letters}, vol.~27, no.~7, pp. 773--780, 2006.
 
+\bibitem{labellerr}
+\BIBentryALTinterwordspacing
+{Labellerr}, ``Instance segmentation vs semantic vs panoptic,'' Labellerr blog,
+  accesat: 30 noiembrie 2026. [Online]. Available:
+  \url{https://www.labellerr.com/blog/semantic-vs-instance-vs-panoptic-which-image-segmentation-technique-to-choose/}
+\BIBentrySTDinterwordspacing
+
 \end{thebibliography}
